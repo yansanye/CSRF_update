@@ -7,7 +7,7 @@
             类型、静态规则、报告格式、Prompt、补丁校验、PR 文案
                  ▲                              ▲
                  │                              │
-        packages/chrome  ── 报告 JSON ──►  packages/vscode
+        chrome-extension ── 报告 JSON ──►  vscode-extension
         动态检测（黑盒）                    静态检测 + 修复 + 提 PR
 ```
 
@@ -57,7 +57,7 @@ interface Report { version: 1; generatedAt: string; target: string; findings: Fi
 
 ### 2.3 动态规则（Chrome 扩展，MV3）
 
-**D1**：状态变更请求里没有 CSRF 凭据。用 `webRequest.onBeforeSendHeaders`（要开 `extraHeaders`）看请求头，用 `onBeforeRequest` 里的 `requestBody.formData` 看表单字段。方法是 POST、PUT、PATCH、DELETE，并且请求头里没有 `X-CSRF-Token` 或 `X-XSRF-Token`，表单里也没有形如 `csrf`、`_token`、`authenticity_token` 的字段，就报。
+**D1**：状态变更请求里没有 CSRF 凭据。用 `webRequest.onBeforeSendHeaders`（要开 `extraHeaders`）看请求头，用 `onBeforeRequest` 里的 `requestBody.formData` 看表单字段。方法是 POST、PUT、PATCH、DELETE，并且请求头里没有 `X-CSRF-Token` 或 `X-XSRF-Token`，表单里也没有形如 `csrf`、`_token`、`authenticity_token` 的字段，就报。标题统一写成“状态变更请求疑似缺少 CSRF token，需确认”，因为插件只识别常见的 token 名称，也看不到服务端是否真的校验；使用者可以在设置页添加自定义名称，弹窗里置信度不是 high 的条目会标上“待确认”。
 
 **D2**：解析 `onHeadersReceived` 里的 `Set-Cookie`。SameSite=None 报；没写的话 Chrome 会按 Lax 处理，只算 low。
 
@@ -82,6 +82,16 @@ interface Rule {
 ```
 
 每条规则至少要有一个“应该报”和一个“不应该报”的测试夹具，靶场的四个分支就是夹具的来源。
+
+### 2.4a 新增规则 S7–S9 与 vscode-extension
+
+`vscode-extension/` 用 AST 做静态扫描：Flask 代码交给 Python 自带的 `ast` 解析（只解析不执行），React 代码用 `@babel/parser`。多出三条规则：
+
+- **S7**：路由被 `csrf.exempt` 豁免，或配置里 `WTF_CSRF_ENABLED = False`。
+- **S8**：GET 路由里有写操作（写类 SQL、`commit()`、`db.session.add/delete`）。
+- **S9**：JSX 里 `<form method="post">` 没有 token 字段或 `<Csrf*/>` 组件。
+
+S4 会参考后端的防护方式：后端有 token 校验而请求没带，升为高；后端只靠 Origin/Referer 校验，前端不带 token 就不报。报告格式沿用 Report v1，`source` 为 `static`。
 
 ### 2.5 S6 和登录新鲜度模板
 
@@ -188,7 +198,7 @@ PR 描述的模板：
 1. Prompt 构建器，加上靶场上的评估脚本（不需要任何账号）。
 2. 实现 `login-freshness` 模板，并把 S6 的代码和测试更新到 2.5 的设计。
 3. VSCode 扩展骨架：扫描、Problems 面板、Quick Fix。
-4. Chrome 扩展：D1、D2，导出报告。
+4. Chrome 扩展：D1 到 D4 和导出报告已经做完（`chrome-extension/`），后面补图标，并和静态扫描结果对账。
 5. PR 流程，先在一个测试仓库里联调。
 
 ## 6. 决策记录
