@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>CSRF Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>CSRF Guard</strong>
+    <span id="page" class="muted"></span>
+  </header>
+  <nav>
+    <button data-tab="findings" class="on">风险 <span id="n-findings"></span></button>
+    <button data-tab="requests">请求 <span id="n-requests"></span></button>
+    <button data-tab="forms">表单 <span id="n-forms"></span></button>
+  </nav>
+  <main id="view"></main>
+  <footer>
+    <button id="export">导出报告</button>
+    <button id="clear">清空</button>
+    <a id="settings" href="#">设置</a>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

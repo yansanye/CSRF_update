@@ -1,0 +1,32 @@
+{
+  "name": "csrf-guard-static",
+  "displayName": "CSRF Guard（静态扫描）",
+  "description": "基于 AST 的 Flask / React 代码层 CSRF 风险扫描，配套 csrf-lab 靶场",
+  "version": "0.1.0",
+  "publisher": "csrf-lab",
+  "private": true,
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0", "node": ">=18" },
+  "categories": ["Linters", "Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "csrfGuard.scanWorkspace", "title": "CSRF Guard: 扫描工作区" },
+      { "command": "csrfGuard.exportReport", "title": "CSRF Guard: 导出报告 JSON" },
+      { "command": "csrfGuard.clear", "title": "CSRF Guard: 清除诊断" },
+      { "command": "csrfGuard.openTemplate", "title": "CSRF Guard: 打开修复模板" }
+    ],
+    "configuration": {
+      "title": "CSRF Guard",
+      "properties": {
+        "csrfGuard.pythonPath": { "type": "string", "default": "", "description": "用于解析 Flask 代码的 Python 路径；留空则自动查找 python3 / python / py。" },
+        "csrfGuard.scanOnSave": { "type": "boolean", "default": true, "description": "保存 .py / .js / .jsx / .ts / .tsx 文件后自动重新扫描。" },
+        "csrfGuard.customTokenNames": { "type": "array", "items": { "type": "string" }, "default": [], "description": "项目自定义的 CSRF token 名称（请求头 / 字段 / 参数名），不区分大小写。" },
+        "csrfGuard.exclude": { "type": "array", "items": { "type": "string" }, "default": ["**/node_modules/**", "**/.venv/**", "**/venv/**", "**/dist/**", "**/build/**", "**/__pycache__/**", "**/.git/**", "**/test/fixtures/**"], "description": "扫描时排除的 glob。" }
+      }
+    }
+  },
+  "scripts": { "test": "node --test \"test/*.test.js\"" },
+  "dependencies": { "@babel/parser": "^7.24.0" }
+}

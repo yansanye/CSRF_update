@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>CSRF Guard 设置</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 640px; margin: 32px auto; padding: 0 16px; font: 14px/1.6 system-ui, "Microsoft YaHei", sans-serif; }
+    li { margin: 4px 0; } code { background: #8882; padding: 0 4px; border-radius: 3px; }
+    .warn { border-left: 4px solid #d68910; padding: 4px 12px; background: #d6891015; }
+    #msg { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <h1>监控范围</h1>
+  <p class="warn">扩展只被动观察你浏览器里的页面，不会主动发送请求。请只对自己拥有或已获授权测试的站点开启。</p>
+  <h2>默认监控</h2>
+  <ul><li><code>http://127.0.0.1/*</code></li><li><code>http://localhost/*</code></li></ul>
+  <h2>额外授权的站点</h2>
+  <ul id="list"></ul>
+  <p>
+    <input id="origin" size="36" placeholder="例如 https://test.example.com">
+    <button id="add">授权</button>
+  </p>
+  <p id="msg"></p>
+  <h1>自定义 token 名称</h1>
+  <p>插件默认识别常见的 token 名（含 <code>csrf</code>、<code>xsrf</code>、<code>authenticity_token</code>、<code>_token</code> 等）。如果被测站点用了别的名字（请求头或表单字段），在这里添加后就不会再被当成“缺少 token”。名称不区分大小写。修改后，已捕获的结果不会重算，请在弹窗里点“清空”并刷新页面。</p>
+  <ul id="names"></ul>
+  <p>
+    <input id="nameInput" size="28" placeholder="例如 X-Request-Key">
+    <button id="addName">添加</button>
+  </p>
+  <p id="nameMsg"></p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

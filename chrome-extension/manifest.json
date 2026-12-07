@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "CSRF Guard（本地教学版）",
+  "version": "0.1.0",
+  "description": "被动观察页面表单和网络请求，识别基础 CSRF 风险。默认只监控 127.0.0.1 与 localhost。",
+  "permissions": ["webRequest", "storage", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "CSRF Guard", "default_popup": "src/popup.html" },
+  "options_page": "src/options.html"
+}

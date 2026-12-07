@@ -1,0 +1,10 @@
+{
+  "name": "@csrf-guard/chrome",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CSRF Guard 的 Chrome 扩展：被动观察表单和网络请求，识别基础 CSRF 风险",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
